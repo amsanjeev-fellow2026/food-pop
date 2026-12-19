@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#FFF7E8">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<title>FOOD POP! The Science Quiz Show</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cr:#FFF7E8;--mg:#FFBF47;--tm:#EF6B59;--mn:#79C9A5;--bb:#6379D8;--nv:#24324B;--ok:#1f9d61}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:min(1.5vw,2.7vh)}
+@media (max-aspect-ratio:1/1){html{font-size:min(3.6vw,2.1vh)}}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{font-family:Fredoka,Nunito,"Segoe UI","Trebuchet MS",system-ui,sans-serif;background:var(--cr);color:var(--nv);user-select:none;-webkit-user-select:none}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:.25rem solid var(--bb);outline-offset:.1rem}
+input,textarea{user-select:text;-webkit-user-select:text}
+#v{position:fixed;inset:0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:100}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden;animation:inn .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes inn{from{opacity:0;transform:translateY(2rem) scale(.97)}}
+.il{width:100%;height:100%;display:block;overflow:visible}
+.il *{stroke-linejoin:round;stroke-linecap:round}
+/* buttons */
+.btn{background:linear-gradient(var(--mg),#ff9f1c);color:var(--nv);border-radius:2rem;padding:.7rem 2.2rem;font-weight:700;font-size:1.7rem;box-shadow:0 .4rem 0 #c47400,0 .8rem 1.4rem rgba(36,50,75,.28);transition:transform .15s cubic-bezier(.3,1.8,.5,1)}
+.btn:active{transform:translateY(.25rem) scale(.97);box-shadow:0 .15rem 0 #c47400}
+.btn:disabled{opacity:.5}
+.btn.g{background:linear-gradient(#a8e6c9,var(--mn));box-shadow:0 .4rem 0 #3f8f6d,0 .8rem 1.4rem rgba(36,50,75,.28)}
+.btn.w{background:#fff;border:.15rem solid var(--nv);box-shadow:0 .35rem 0 var(--nv);font-size:1.3rem;padding:.5rem 1.4rem}
+.sb{background:#fff;border:.15rem solid var(--nv);border-radius:1rem;padding:.3rem .9rem;font-weight:600;font-size:1.1rem;box-shadow:0 .2rem 0 var(--nv)}
+.sb.on{background:var(--mn)}
+.ic{width:3rem;height:3rem;border-radius:50%;background:#fff;border:.15rem solid var(--nv);display:grid;place-items:center;box-shadow:0 .2rem 0 var(--nv);color:var(--nv);flex:none}
+.ic svg{width:60%;height:60%}
+.ic:active{transform:translateY(.15rem)}
+.ctl{display:flex;gap:.5rem}
+/* svg animations */
+.steam{animation:steam 2.4s ease-in infinite;opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes steam{0%{transform:translateY(6px) scale(.7);opacity:0}30%{opacity:.9}100%{transform:translateY(-10px) scale(1.15);opacity:0}}
+.bub{animation:bub 1.8s ease-in infinite;transform-box:fill-box;transform-origin:center;opacity:0}
+@keyframes bub{0%{transform:translateY(5px) scale(.4);opacity:0}30%{opacity:1}100%{transform:translateY(-9px) scale(1);opacity:0}}
+.puff{animation:puff 1.8s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+@keyframes puff{from{transform:scale(.72,.55)}to{transform:scale(1.08)}}
+.ray{animation:ray 1.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ray{50%{transform:scale(1.18);opacity:.75}}
+.beam{stroke-dasharray:5 6;animation:beam .9s linear infinite}
+@keyframes beam{to{stroke-dashoffset:-22}}
+.fly{animation:fly 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.f2{animation-delay:-.5s;animation-duration:1.3s}.f3{animation-delay:-1s}
+@keyframes fly{0%,100%{transform:translate(0,0)}25%{transform:translate(8px,-5px)}50%{transform:translate(-4px,4px)}75%{transform:translate(-9px,-3px)}}
+/* home */
+.home{background:radial-gradient(circle at 50% 35%,#fff 0,var(--cr) 55%,#ffe2a8 100%);align-items:center;justify-content:center}
+.bgs i{position:absolute;display:block;opacity:.45;animation:rot linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.dc{position:absolute;animation:flt var(--d) ease-in-out infinite alternate;animation-delay:var(--dl);filter:drop-shadow(0 .5rem .4rem rgba(36,50,75,.22))}
+@keyframes flt{from{transform:translateY(-.8rem) rotate(-8deg)}to{transform:translateY(.8rem) rotate(8deg)}}
+.hc{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center;padding:0 1rem}
+.mas{width:9rem;height:9rem;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-.7rem) rotate(2deg)}}
+.ttl{font-size:7.4rem;line-height:1;letter-spacing:.03em;font-weight:700;display:flex;justify-content:center;flex-wrap:wrap}
+.ttl span{display:inline-block;-webkit-text-stroke:.14rem var(--nv);paint-order:stroke fill;text-shadow:0 .4rem 0 rgba(36,50,75,.85);animation:ltr 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*.12s)}
+@keyframes ltr{0%,45%,100%{transform:none}22%{transform:translateY(-.7rem) rotate(-4deg)}}
+.l0{color:var(--tm)}.l1{color:var(--mg)}.l2{color:var(--mn)}.l3{color:var(--bb)}
+.sub{font-size:2.4rem;font-weight:600}
+.tag{font-size:1.5rem;font-weight:500;color:var(--bb)}
+.lab{background:var(--nv);color:#fff;border-radius:2rem;padding:.25rem 1.1rem;font-size:1.1rem}
+.start{font-size:2.5rem;padding:.8rem 3.6rem;animation:pls 1.6s ease-in-out infinite;margin-top:.4rem}
+@keyframes pls{50%{transform:scale(1.06)}}
+.nmi{font-size:1.4rem;text-align:center;border:.18rem solid var(--bb);border-radius:1.2rem;padding:.4rem .8rem;width:min(22rem,80vw);background:#fff}
+.home .ctl{position:absolute;top:.8rem;right:.8rem;z-index:3}
+.gear{position:absolute;right:.7rem;bottom:1.7rem;z-index:3;width:2.4rem;height:2.4rem;border-radius:50%;background:transparent;color:var(--nv);opacity:.35;display:grid;place-items:center}
+.gear svg{width:75%;height:75%}.gear:hover,.gear:focus-visible{opacity:.9}
+.cred{position:absolute;bottom:.3rem;left:0;right:0;text-align:center;font-size:.8rem;opacity:.7;z-index:2;padding:0 .5rem}
+.chip{background:#fff;border:.15rem solid var(--mn);border-radius:1.4rem;padding:.3rem 1rem;font-size:1.15rem;display:flex;gap:.6rem;align-items:center}
+.best{font-size:1.1rem;opacity:.8}
+/* round intro */
+.rin{background:var(--ac);color:var(--tx);align-items:center;justify-content:center;text-align:center}
+.slab{display:flex;flex-direction:column;align-items:center;gap:.6rem;animation:slab .7s cubic-bezier(.2,1.2,.4,1)}
+@keyframes slab{from{transform:translateX(60vw) rotate(6deg);opacity:0}}
+.slab svg{width:11rem;height:11rem}.slab h1{font-size:4.6rem;line-height:1}.slab p{font-size:1.8rem}
+.rn{background:rgba(255,255,255,.85);color:var(--nv);padding:.2rem 1.2rem;border-radius:2rem;font-size:1.4rem;font-weight:600}
+/* question */
+.qs{background:linear-gradient(var(--cr),#ffeec9);display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+.hd{display:flex;align-items:center;gap:.6rem;padding:.5rem 1rem;background:var(--ac);color:var(--tx);flex-wrap:wrap}
+.hd .rt{display:flex;align-items:center;gap:.5rem;font-weight:700;font-size:1.3rem}
+.hd .rt svg{width:2.4rem;height:2.4rem;display:block}.hd .sp{flex:1}
+.qn{font-weight:600;font-size:1.2rem}
+.pill{background:#fff;color:var(--nv);border-radius:2rem;padding:.2rem .9rem;font-weight:600;font-size:1.15rem;white-space:nowrap}
+.pill b{font-size:1.3rem}.pill.pop b{animation:popn .5s}
+@keyframes popn{40%{transform:scale(1.5);color:var(--ok)}}
+.pill small{opacity:.7}
+.prog{height:.7rem;background:rgba(36,50,75,.15)}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--mg),var(--tm));border-radius:0 1rem 1rem 0;transition:width .7s cubic-bezier(.3,1.3,.5,1)}
+.m{display:grid;gap:.9rem;padding:1rem 1.2rem .6rem;min-height:0;grid-template-rows:auto minmax(0,1fr);animation:inn .4s}
+.qc{position:relative;background:#fff;border-radius:1.5rem;padding:1rem 1.5rem .7rem;box-shadow:0 .3rem 0 rgba(36,50,75,.18),0 .6rem 1.4rem rgba(36,50,75,.12);display:flex;align-items:center;gap:1rem}
+.qc h2{font-size:2.4rem;line-height:1.15;flex:1;font-weight:600}
+.bdg{position:absolute;top:-.75rem;left:1.2rem;background:var(--nv);color:#fff;font-size:.95rem;padding:.1rem .9rem;border-radius:1rem;font-weight:500}
+.qc .scn{width:7.5rem;height:7.5rem;flex:none}
+.aw{display:grid;gap:.9rem;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);min-height:0}
+.ans{position:relative;border-radius:1.4rem;font-size:1.9rem;font-weight:600;padding:.6rem 1rem .6rem 3rem;display:flex;align-items:center;justify-content:center;gap:.8rem;text-align:center;box-shadow:0 .4rem 0 rgba(36,50,75,.32);border:.2rem solid rgba(36,50,75,.12);transition:transform .18s cubic-bezier(.3,1.8,.5,1),opacity .25s;min-height:0;line-height:1.15}
+.ans:active{transform:scale(.96)}
+.c0{background:linear-gradient(#ffd37a,var(--mg))}.c1{background:linear-gradient(#a8e6c9,var(--mn))}.c2{background:linear-gradient(#ff9b8c,var(--tm))}.c3{background:linear-gradient(#8c9ff0,var(--bb));color:#fff}
+.ans.pic{flex-direction:column;background:#fff;gap:.1rem;padding:.5rem}
+.ans.pic svg{flex:1;min-height:0;width:100%}
+.ans.pic span{font-size:1.5rem}
+.ans.pic.c0{border-color:var(--mg)}.ans.pic.c1{border-color:var(--mn)}.ans.pic.c2{border-color:var(--tm)}.ans.pic.c3{border-color:var(--bb)}
+.ans.pic .ltr{background:var(--nv);color:#fff}
+.ltr{position:absolute;top:50%;left:.7rem;transform:translateY(-50%);width:2rem;height:2rem;border-radius:50%;background:rgba(255,255,255,.9);color:var(--nv);font-size:1.05rem;display:grid;place-items:center;font-weight:700}
+.ans.pic .ltr{top:.5rem;left:.5rem;transform:none}
+.ans.tf{font-size:3.6rem;padding:.6rem}.ans.tf.t0{background:linear-gradient(#a8e6c9,var(--mn))}.ans.tf.t1{background:linear-gradient(#ffd37a,var(--mg))}
+.ans.ok{outline:.4rem solid var(--ok);outline-offset:.1rem;animation:hop .55s;box-shadow:0 0 1.6rem rgba(31,157,97,.6)}
+@keyframes hop{30%{transform:scale(1.07) rotate(-1.5deg)}60%{transform:scale(.98)}}
+.ans.no{animation:shk .45s;opacity:.65}
+@keyframes shk{20%{transform:translateX(-.5rem)}40%{transform:translateX(.5rem)}60%{transform:translateX(-.3rem)}80%{transform:translateX(.3rem)}}
+.ans.rev{outline:.4rem solid var(--ok);outline-offset:.1rem;animation:rv .8s 2}
+@keyframes rv{50%{transform:scale(1.04)}}
+.ans.dim{opacity:.4}
+.aw.lk .ans{pointer-events:none}
+.m.big{grid-template-columns:1.1fr 1fr}
+.m.big .qc{grid-column:1/-1}
+.m.big .aw{grid-template-columns:1fr}
+.m.big .ans{font-size:1.7rem}
+.sw{background:linear-gradient(#cfeeff,#fff7e8);border-radius:1.5rem;padding:1rem;box-shadow:inset 0 0 0 .2rem #fff,0 .3rem 1rem rgba(0,0,0,.15);min-height:0}
+.sw svg{width:100%;height:100%}
+.fbk{min-height:5.8rem;display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem;visibility:hidden;opacity:0;transform:translateY(100%);transition:transform .4s cubic-bezier(.3,1.3,.5,1),opacity .3s}
+.fbk.show{visibility:visible;opacity:1;transform:none;background:#fff;box-shadow:0 -.3rem 1rem rgba(0,0,0,.12)}
+.ft{flex:1;font-size:1.4rem;line-height:1.25}
+.ft b{color:var(--ok);font-size:1.6rem}.ft.n b{color:var(--bb)}
+.nx{font-size:1.6rem;padding:.6rem 1.8rem;flex:none}
+.stk{position:fixed;left:50%;top:22%;z-index:90;transform:translateX(-50%);background:linear-gradient(var(--mg),var(--tm));color:#fff;font-size:3.6rem;font-weight:700;padding:.4rem 2rem;border-radius:2rem;-webkit-text-stroke:.1rem var(--nv);paint-order:stroke fill;box-shadow:0 .5rem 0 var(--nv);animation:stk 1.7s forwards;pointer-events:none;white-space:nowrap}
+@keyframes stk{0%{transform:translateX(-50%) scale(.2);opacity:0}15%{transform:translateX(-50%) scale(1.15);opacity:1}25%{transform:translateX(-50%) scale(1)}80%{opacity:1}100%{transform:translateX(-50%) translateY(-3rem) scale(1);opacity:0}}
+/* centre cards */
+.mid{align-items:center;justify-content:safe center;padding:1rem;background:radial-gradient(circle at 50% 20%,#fff,var(--cr) 60%,#ffe2a8);overflow:auto}
+.rend{background:var(--ac);align-items:center;justify-content:center}
+.card{background:#fff;border-radius:2rem;padding:1.4rem 2.2rem;box-shadow:0 .5rem 0 rgba(36,50,75,.2),0 1rem 2rem rgba(36,50,75,.2);text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6rem;max-width:min(46rem,94vw);max-height:96%;overflow:auto}
+.card h2{font-size:2.8rem}.card h3{font-size:1.7rem;font-weight:500}.card p{font-size:1.4rem}
+.rend .hdr{width:8rem;height:8rem}
+.bigc{font-size:2.6rem;font-weight:700}
+.stars{display:flex;gap:.6rem}
+.s{width:6rem;height:6rem;opacity:0;animation:sti .6s var(--d) forwards cubic-bezier(.3,1.6,.5,1)}
+.s.off{animation-name:sto}
+@keyframes sti{from{transform:scale(0) rotate(-120deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes sto{from{transform:scale(0);opacity:0}to{transform:none;opacity:.55}}
+.hand .who{font-size:4.6rem;font-weight:700;line-height:1.1;word-break:break-word;color:var(--bb)}
+.eb{font-size:1.4rem;font-weight:600;color:var(--tm)}
+.tm{background:var(--mn);border-radius:2rem;padding:.2rem 1.2rem;font-size:1.5rem;font-weight:600}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center;align-items:center}
+/* final */
+.fin{background:radial-gradient(circle at 50% 10%,#fff,var(--cr) 55%,#ffe2a8);display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:minmax(0,1fr) auto;gap:.8rem 1.5rem;padding:1.2rem 1.6rem;overflow:auto}
+.fl{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;text-align:center;min-height:0}
+.tro{width:min(15rem,100%);height:15rem;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 .5rem .6rem rgba(184,116,0,.4))}
+.fl h1{font-size:3.6rem;line-height:1.05;color:var(--tm);-webkit-text-stroke:.1rem var(--nv);paint-order:stroke fill;text-shadow:0 .25rem 0 rgba(36,50,75,.8)}
+.fl .sc{font-size:2.2rem;font-weight:600}.fl .sc b{font-size:3.4rem;color:var(--bb)}
+.fr{display:flex;flex-direction:column;gap:.8rem;justify-content:center;min-height:0}
+.stg{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.sx{background:#fff;border-radius:1.2rem;padding:.5rem;text-align:center;box-shadow:0 .25rem 0 rgba(36,50,75,.2)}
+.sx b{display:block;font-size:2rem}.sx span{font-size:1rem;opacity:.75}
+.rr{background:#fff;border-radius:1.2rem;padding:.6rem .9rem;box-shadow:0 .25rem 0 rgba(36,50,75,.2);display:flex;flex-direction:column;gap:.35rem}
+.rl{display:grid;grid-template-columns:9.5rem 1fr 3.6rem 4.2rem;gap:.6rem;align-items:center;font-size:1.1rem;font-weight:500}
+.bar{height:1rem;background:#eee;border-radius:1rem;overflow:hidden}.bar i{display:block;height:100%;border-radius:1rem}
+.mini{display:flex}.mini svg{width:1.1rem;height:1.1rem}
+.fb{grid-column:1/-1;display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;padding-bottom:.2rem}
+.fb .btn{font-size:1.4rem;padding:.55rem 1.6rem}
+/* review / board / teacher */
+.rev,.brd,.tch{background:var(--cr);overflow:hidden}
+.rvh{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1.2rem;background:var(--nv);color:#fff}
+.rvh h2{font-size:2rem}
+.rvl{flex:1;overflow:auto;padding:1rem 1.2rem;display:flex;flex-direction:column;gap:.8rem}
+.ri2{background:#fff;border-radius:1.2rem;padding:.8rem 1.1rem;box-shadow:0 .25rem 0 rgba(36,50,75,.18);display:flex;gap:1rem;align-items:center}
+.ri2 .th{width:6rem;height:6rem;flex:none}
+.ri2 q,.ri2 .qq{display:block;font-weight:600;font-size:1.5rem;quotes:none}
+.ri2 .ca{color:var(--ok);font-weight:700;font-size:1.3rem}.ri2 .ex{font-size:1.15rem;opacity:.85}.ri2 .by{font-size:.95rem;color:var(--bb)}
+.tbl{width:100%;border-collapse:collapse;font-size:1.2rem}.tbl td,.tbl th{padding:.3rem .6rem;text-align:left;border-bottom:.1rem solid #eadfc8}
+.tc{background:#fff;border-radius:1.6rem;padding:1.2rem 1.6rem;max-width:44rem;width:100%;display:flex;flex-direction:column;gap:.7rem;margin:auto}
+.tch{align-items:center;overflow:auto;padding:1rem}
+.tin{border:.15rem solid var(--bb);border-radius:1rem;padding:.5rem .8rem;font-size:1.3rem;width:100%;background:#fff}
+.tin.cd{text-align:center;letter-spacing:.15em;font-size:1.8rem;text-transform:uppercase}
+.msg{color:#b3261e;font-weight:600;font-size:1.1rem;min-height:1.2rem}
+.chk{display:flex;gap:.6rem;align-items:center;font-size:1.2rem;padding:.25rem 0}.chk input{width:1.5rem;height:1.5rem}
+.tc h2{font-size:2rem}.tc h3{font-size:1.3rem}.tc p,.sm{font-size:1rem;opacity:.8}
+textarea.tin{resize:vertical}
+details summary{cursor:pointer;font-weight:600;font-size:1.15rem;padding:.3rem 0}
+#mod{position:fixed;inset:0;z-index:60;background:rgba(36,50,75,.7);display:grid;place-items:center;padding:1rem}
+.mc{background:#fff;border-radius:1.5rem;padding:1.2rem;max-width:34rem;width:100%;max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:.5rem}
+@media (max-aspect-ratio:1/1){
+ .m.big{grid-template-columns:1fr;grid-template-rows:auto 28% minmax(0,1fr)}
+ .aw.txt,.aw.sit,.aw.mist{grid-template-columns:1fr}
+ .ans{font-size:1.5rem}.ans.tf{font-size:3rem}
+ .qc h2{font-size:1.9rem}.qc .scn{width:5rem;height:5rem}
+ .ttl{font-size:4.8rem}.sub{font-size:1.7rem}.mas{width:7rem;height:7rem}
+ .fbk{flex-direction:column;align-items:stretch;min-height:9.5rem;gap:.4rem}.nx{width:100%}.ft{font-size:1.2rem}
+ .fin{grid-template-columns:1fr;grid-template-rows:auto}.tro{height:10rem;width:10rem}
+ .rl{grid-template-columns:7rem 1fr 3rem 3.6rem}
+ .hd .qn{order:5}.hand .who{font-size:3.4rem}.slab h1{font-size:3.4rem}
+ .dc.x{display:none}
+}
+@media (max-height:480px) and (min-aspect-ratio:1/1){
+ .mas{width:5rem;height:5rem}.ttl{font-size:4.6rem}.sub{font-size:1.5rem}.start{font-size:1.8rem;padding:.4rem 2.4rem}
+ .qc{padding:.6rem 1rem}.qc h2{font-size:1.8rem}.qc .scn{width:4.5rem;height:4.5rem}.m{padding:.7rem .8rem .3rem;gap:.6rem}
+ .ans{font-size:1.5rem}.fbk{min-height:4.4rem;padding:.3rem .8rem}.ft{font-size:1.15rem}.nx{font-size:1.3rem;padding:.4rem 1.2rem}
+ .tro{height:8rem}.fl h1{font-size:2.4rem}.fl .sc b{font-size:2.2rem}.s{width:4.5rem;height:4.5rem}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.s{opacity:1}.s.off{opacity:.55}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div id="v"></div>
+<script>
+'use strict';
+/* ===== 1. CONFIG AND HELPERS ===== */
+const FB={project:'maths-penalty-cup',key:'AIzaSyAMsz-GB8WmGNUYjod6fquQJMYBQPJeOGs'};
+const fbUrl=c=>`https://firestore.googleapis.com/v1/projects/${FB.project}/databases/(default)/documents/classes/${c}?key=${FB.key}`;
+const fmtC=c=>{c=String(c||'').replace(/[^A-Za-z0-9]/g,'').toUpperCase().slice(0,8);return c.length>4?c.slice(0,4)+'-'+c.slice(4):c};
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let prefs=Object.assign({sound:true},st.get('fp_prefs',{}));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const V=$('#v');
+
+/* ===== 2. ILLUSTRATION LIBRARY ===== */
+const GR={gOr:['#ffb15a','#ef7d1a'],gRd:['#ff8f7d','#d9432f'],gGr:['#a6e8c4','#3fa579'],gYl:['#ffe08a','#ffb02e'],gBl:['#9fb0f7','#4a5fc4'],gBr:['#d9a066','#9a5f2c'],gGy:['#f1f5f9','#9aa7b8'],gDk:['#4a5a78','#1f2a40'],gWh:['#ffffff','#e3ebf5'],gPu:['#c39df0','#7a4bb5'],gCr:['#fff6df','#f1d9a8'],gSk:['#e6f6ff','#9ed3f5'],gPk:['#ffd6cc','#ff9a86'],gPo:['#efcf8c','#b98a45'],gDo:['#f8cb7c','#d28a34'],gTc:['#e49a6a','#a65a33']};
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>'+Object.entries(GR).map(([k,[a,b]])=>`<linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')+'</defs></svg>');
+const o=' stroke="#24324B" stroke-width="2.5"';
+const T=(x,y,t,sz,f)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Fredoka,Nunito,Arial,sans-serif" font-weight="700" font-size="${sz}" fill="${f}">${t}</text>`;
+const steam=(x,y,d=0)=>`<path class="steam" style="animation-delay:${d}s" d="M${x} ${y}q-6-7 0-14q6-7 0-14" fill="none" stroke="#a9b9cd" stroke-width="4.5"/>`;
+const bub=(x,y,r,d)=>`<circle class="bub" style="animation-delay:${d}s" cx="${x}" cy="${y}" r="${r}" fill="#fff" fill-opacity=".85" stroke="#6379D8" stroke-width="1.5"/>`;
+const fly=(x,y,c)=>`<g class="fly ${c}"><ellipse cx="${x-3}" cy="${y-4}" rx="3.6" ry="2" fill="#fff" stroke="#24324B" stroke-width="1"/><ellipse cx="${x+3}" cy="${y-4}" rx="3.6" ry="2" fill="#fff" stroke="#24324B" stroke-width="1"/><ellipse cx="${x}" cy="${y}" rx="3.8" ry="2.8" fill="#24324B"/></g>`;
+const idl=(x,y)=>`<g transform="translate(${x} ${y})"><path d="M0 22Q0 0 18 0Q36 0 36 22Q18 30 0 22Z" fill="url(#gWh)"${o}/><path d="M6 14Q9 7 17 5" stroke="#cdd8e6" stroke-width="2.5" fill="none"/></g>`;
+const pod=`<path d="M24 26Q8 70 64 92Q34 60 42 28Z" fill="url(#gRd)"${o}/><path d="M24 26Q32 14 46 20L42 28Z" fill="url(#gGr)"${o}/>`;
+const grapeB=[[30,40],[46,38],[62,38],[78,40],[38,54],[54,52],[70,54],[46,67],[62,67],[54,80]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="url(#gPu)"${o}/><circle cx="${x-3}" cy="${y-3}" r="2.5" fill="#fff" opacity=".7"/>`).join('');
+const hand=`<path d="M34 78Q30 52 40 38Q44 34 46 40V54Q48 30 52 30Q56 30 56 40V52Q58 32 62 32Q66 32 66 42V56Q70 42 74 44Q78 46 74 60Q72 84 56 88Q40 90 34 78Z" fill="#f6c9a6"${o}/>`;
+const I={
+carrot:`<path d="M36 40Q50 28 64 40L52 94Q50 97 48 94Z" fill="url(#gOr)"${o}/><path d="M42 54h9M45 68h7M47 80h4" stroke="#b85a0c" stroke-width="2.5" fill="none"/><path d="M50 34Q34 28 30 10Q46 14 50 34ZM50 34Q50 14 54 4Q62 16 50 34ZM50 34Q66 28 72 12Q54 14 50 34Z" fill="url(#gGr)"${o}/><path d="M44 46L47 76" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>`,
+grapes:`<path d="M54 18Q54 30 52 40" stroke="#6b4a2a" stroke-width="4" fill="none"/><path d="M54 24Q70 8 82 20Q68 32 54 24Z" fill="url(#gGr)"${o}/>${grapeB}`,
+apple:`<path d="M50 30Q30 18 18 40Q10 66 34 88Q44 94 50 88Q56 94 66 88Q90 66 82 40Q70 18 50 30Z" fill="url(#gRd)"${o}/><path d="M50 30Q48 16 56 10" stroke="#6b3b17" stroke-width="4" fill="none"/><path d="M56 22Q72 10 80 22Q66 32 56 22Z" fill="url(#gGr)"${o}/><ellipse cx="30" cy="52" rx="4" ry="9" fill="#fff" opacity=".5" transform="rotate(20 30 52)"/>`,
+tomato:`<circle cx="50" cy="56" r="34" fill="url(#gRd)"${o}/><path d="M50 24L42 34L30 30L38 40L28 48L40 48L50 40L60 48L72 48L62 40L70 30L58 34Z" fill="url(#gGr)"${o}/><ellipse cx="34" cy="50" rx="4" ry="9" fill="#fff" opacity=".5" transform="rotate(20 34 50)"/>`,
+milk:`<path d="M28 40L40 16H60L72 40Z" fill="url(#gSk)"${o}/><rect x="28" y="40" width="44" height="52" rx="3" fill="url(#gWh)"${o}/><rect x="28" y="56" width="44" height="22" fill="url(#gBl)"${o}/>${T(50,72,'MILK',13,'#fff')}<path d="M50 82q-5 6 0 8q5-2 0-8Z" fill="#fff"/><rect x="33" y="44" width="4" height="10" rx="2" fill="#fff" opacity=".8"/>`,
+egg:`<path d="M34 24Q56 24 58 58Q58 88 34 88Q10 88 10 58Q12 24 34 24Z" fill="url(#gCr)"${o}/><ellipse cx="24" cy="50" rx="4" ry="9" fill="#fff" opacity=".7" transform="rotate(20 24 50)"/><path d="M62 62Q68 50 82 54Q96 58 92 74Q90 88 74 88Q60 90 62 62Z" fill="#fff"${o}/><circle cx="77" cy="71" r="8" fill="url(#gYl)" stroke="#d98f00" stroke-width="2"/>`,
+fish:`<path d="M10 52Q34 22 64 40L88 24Q82 52 88 78L64 62Q34 82 10 52Z" fill="url(#gBl)"${o}/><path d="M30 40Q44 30 56 42Q44 36 30 40Z" fill="#fff" opacity=".5"/><path d="M40 38Q36 52 40 66" fill="none" stroke="#24324B" stroke-width="2.5"/><circle cx="24" cy="48" r="4.5" fill="#fff" stroke="#24324B" stroke-width="2"/><circle cx="23" cy="48" r="2" fill="#24324B"/><path d="M50 40Q58 30 66 38" fill="url(#gYl)"${o}/><path d="M50 50q4 4 0 8M58 48q4 5 0 10M66 50q3 3 0 6" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/>`,
+potato:`<path d="M22 46Q26 22 52 24Q82 24 84 50Q88 78 62 82Q30 90 22 66Q18 56 22 46Z" fill="url(#gPo)"${o}/><g fill="#8a5a22"><circle cx="40" cy="44" r="3"/><circle cx="62" cy="40" r="2.6"/><circle cx="54" cy="64" r="3"/><circle cx="36" cy="64" r="2.4"/><circle cx="72" cy="60" r="2.4"/></g><ellipse cx="38" cy="34" rx="8" ry="3.5" fill="#fff" opacity=".35" transform="rotate(-15 38 34)"/>`,
+groundnuts:`<path d="M26 34Q18 48 30 54Q38 58 36 66Q30 80 44 88Q58 94 66 82Q72 70 62 62Q56 56 64 46Q74 34 62 24Q44 16 26 34Z" fill="url(#gPo)"${o}/><g fill="#8a5a22" opacity=".55"><circle cx="40" cy="36" r="1.6"/><circle cx="52" cy="30" r="1.6"/><circle cx="58" cy="42" r="1.6"/><circle cx="44" cy="74" r="1.6"/><circle cx="56" cy="82" r="1.6"/><circle cx="34" cy="48" r="1.6"/></g><ellipse cx="80" cy="78" rx="10" ry="7" fill="url(#gPo)"${o} transform="rotate(-30 80 78)"/><ellipse cx="82" cy="54" rx="8" ry="6" fill="url(#gPo)"${o} transform="rotate(20 82 54)"/>`,
+rice:`<path d="M10 56Q50 40 90 56Q86 90 50 92Q14 90 10 56Z" fill="url(#gBl)"${o}/><path d="M18 56Q22 24 50 22Q78 24 82 56Q50 48 18 56Z" fill="url(#gWh)"${o}/><g stroke="#bcc7d6" stroke-width="2" fill="none"><path d="M34 40l5-2M48 32l5 1M62 38l5 2M42 46l5-1M58 46l5 1"/></g><path d="M26 70h48" stroke="#fff" stroke-opacity=".5" stroke-width="4"/>${steam(40,20,0)}${steam(60,20,1)}`,
+idli:`<ellipse cx="50" cy="76" rx="44" ry="16" fill="url(#gWh)"${o}/><ellipse cx="50" cy="74" rx="34" ry="9" fill="#e3ebf5"/>${idl(12,48)}${idl(52,48)}${idl(32,28)}`,
+dosa:`<ellipse cx="50" cy="72" rx="46" ry="22" fill="url(#gWh)"${o}/><path d="M8 66Q30 20 92 40Q96 56 80 66Q40 84 8 66Z" fill="url(#gDo)"${o}/><path d="M22 62Q44 36 80 46M30 66Q54 50 84 54" stroke="#b86e1f" stroke-width="2" fill="none" opacity=".6"/><circle cx="26" cy="84" r="7" fill="url(#gGr)"${o}/><circle cx="74" cy="84" r="7" fill="url(#gRd)"${o}/>`,
+poori:`<g class="puff"><ellipse cx="50" cy="56" rx="38" ry="30" fill="url(#gDo)"${o}/><path d="M22 50Q34 30 56 34" stroke="#fff" stroke-opacity=".55" stroke-width="4" fill="none"/><path d="M30 68Q50 80 72 68" stroke="#b86e1f" stroke-width="2.5" fill="none" opacity=".6"/><circle cx="64" cy="48" r="2.5" fill="#b86e1f" opacity=".5"/><circle cx="46" cy="58" r="2.5" fill="#b86e1f" opacity=".5"/><circle cx="68" cy="62" r="2.5" fill="#b86e1f" opacity=".5"/></g>`,
+porridge:`<path d="M10 50Q50 40 90 50Q86 90 50 92Q14 90 10 50Z" fill="url(#gBl)"${o}/><ellipse cx="50" cy="50" rx="40" ry="10" fill="url(#gCr)"${o}/><g fill="#d9c38a"><circle cx="30" cy="50" r="2"/><circle cx="44" cy="53" r="2"/><circle cx="58" cy="49" r="2"/><circle cx="70" cy="52" r="2"/></g><path d="M76 14L60 46" stroke="#9aa7b8" stroke-width="5"/>${steam(36,40,0)}${steam(50,38,.8)}`,
+cooker:`<path d="M16 44Q16 32 28 32H72Q84 32 84 44Z" fill="url(#gGy)"${o}/><rect x="16" y="44" width="68" height="42" rx="5" fill="url(#gGy)"${o}/><rect x="3" y="54" width="14" height="8" rx="4" fill="url(#gDk)"${o}/><rect x="83" y="54" width="14" height="8" rx="4" fill="url(#gDk)"${o}/><path d="M32 32Q50 16 68 32" fill="none" stroke="#24324B" stroke-width="5"/><rect x="45" y="18" width="10" height="14" rx="3" fill="url(#gYl)"${o}/><rect x="22" y="52" width="6" height="26" rx="3" fill="#fff" opacity=".55"/><rect x="40" y="62" width="20" height="8" rx="4" fill="url(#gDk)"/>${steam(50,16,0)}`,
+pot:`<path d="M14 40H86L82 82Q80 90 72 90H28Q20 90 18 82Z" fill="url(#gGy)"${o}/><ellipse cx="50" cy="40" rx="36" ry="8" fill="url(#gSk)"${o}/><rect x="2" y="46" width="14" height="8" rx="4" fill="url(#gDk)"${o}/><rect x="84" y="46" width="14" height="8" rx="4" fill="url(#gDk)"${o}/><rect x="22" y="52" width="6" height="28" rx="3" fill="#fff" opacity=".55"/>${bub(36,40,3.2,0)}${bub(50,42,3.6,.6)}${bub(64,40,3,1.2)}${steam(36,30,0)}${steam(50,30,.7)}${steam(64,30,1.4)}`,
+tawa:`<path d="M70 62L97 82" stroke="#24324B" stroke-width="9"/><ellipse cx="44" cy="58" rx="42" ry="26" fill="url(#gDk)"${o}/><ellipse cx="44" cy="55" rx="34" ry="19" fill="#2c3a55"/><path d="M18 52Q32 38 56 38" stroke="#fff" stroke-opacity=".35" stroke-width="3" fill="none"/>`,
+steamer:`<path d="M18 64H82L78 90H22Z" fill="url(#gGy)"${o}/><rect x="20" y="42" width="60" height="24" rx="3" fill="url(#gGy)"${o}/><path d="M22 42Q50 18 78 42Z" fill="url(#gGy)"${o}/><circle cx="50" cy="24" r="5" fill="url(#gDk)"${o}/><rect x="6" y="68" width="14" height="7" rx="3.5" fill="url(#gDk)"/><rect x="80" y="68" width="14" height="7" rx="3.5" fill="url(#gDk)"/><g fill="#6b7a90"><circle cx="32" cy="54" r="2"/><circle cx="42" cy="54" r="2"/><circle cx="52" cy="54" r="2"/><circle cx="62" cy="54" r="2"/><circle cx="72" cy="54" r="2"/></g><rect x="26" y="70" width="5" height="16" rx="2.5" fill="#fff" opacity=".55"/>${steam(38,14,0)}${steam(62,14,.9)}`,
+claypot:`<path d="M26 40Q10 56 18 74Q26 92 50 92Q74 92 82 74Q90 56 74 40Z" fill="url(#gTc)"${o}/><ellipse cx="50" cy="40" rx="24" ry="7" fill="#c47448"${o}/><ellipse cx="50" cy="40" rx="18" ry="4" fill="#5b2f18"/><path d="M20 64Q50 74 80 64" stroke="#f3c9a4" stroke-width="3" fill="none"/><g fill="#f3c9a4"><circle cx="34" cy="78" r="2"/><circle cx="50" cy="82" r="2"/><circle cx="66" cy="78" r="2"/></g><path d="M24 52Q20 62 24 70" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none"/>${steam(44,30,0)}${steam(58,30,.8)}`,
+solar:`<circle class="ray" cx="16" cy="16" r="8" fill="url(#gYl)" stroke="#d98f00" stroke-width="2"/><g class="ray" stroke="#ffb02e" stroke-width="3"><path d="M16 2v4M16 26v4M2 16h4M26 16h4M6 6l3 3M23 23l3 3M26 6l-3 3M6 26l3-3"/></g><path d="M38 52L50 20H94L88 52Z" fill="url(#gGy)"${o}/><path d="M52 28h38M50 36h36M46 44h36" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M20 70L36 52H92L78 70Z" fill="url(#gSk)" fill-opacity=".9"${o}/><rect x="20" y="70" width="58" height="20" fill="url(#gDk)"${o}/><ellipse cx="60" cy="61" rx="13" ry="4.5" fill="#24324B"/><path class="beam" d="M26 22L50 34" stroke="#ffb02e" stroke-width="3" fill="none"/><path class="beam" d="M60 40L62 56" stroke="#ffb02e" stroke-width="3" fill="none"/>`,
+fridge:`<rect x="26" y="8" width="48" height="84" rx="8" fill="url(#gSk)"${o}/><path d="M26 36H74" stroke="#24324B" stroke-width="2.5"/><rect x="62" y="16" width="4" height="14" rx="2" fill="#24324B"/><rect x="62" y="44" width="4" height="26" rx="2" fill="#24324B"/><rect x="32" y="14" width="5" height="70" rx="2.5" fill="#fff" opacity=".6"/><path d="M48 62v14M41 69h14M43 64l10 10M53 64l-10 10" stroke="#6379D8" stroke-width="2.5"/><rect x="32" y="92" width="8" height="4" rx="1" fill="#24324B"/><rect x="60" y="92" width="8" height="4" rx="1" fill="#24324B"/>`,
+jar:`<rect x="28" y="10" width="44" height="14" rx="4" fill="url(#gRd)"${o}/><path d="M26 28Q26 24 32 24H68Q74 24 74 28V84Q74 92 66 92H34Q26 92 26 84Z" fill="url(#gSk)" fill-opacity=".85"${o}/><circle cx="38" cy="38" r="6" fill="url(#gOr)"/><circle cx="54" cy="36" r="6" fill="url(#gGr)"/><circle cx="64" cy="42" r="6" fill="url(#gOr)"/><ellipse cx="42" cy="82" rx="8" ry="5" fill="url(#gOr)"/><ellipse cx="62" cy="80" rx="8" ry="5" fill="url(#gGr)"/><rect x="32" y="48" width="36" height="24" rx="4" fill="#fff7e8"${o}/>${T(50,65,'PICKLE',10,'#EF6B59')}<rect x="31" y="28" width="4" height="52" rx="2" fill="#fff" opacity=".6"/>`,
+chillies:`${pod}<g transform="translate(34 4) rotate(10 50 50)">${pod}</g>`,
+jam:`<rect x="24" y="30" width="52" height="58" rx="10" fill="url(#gRd)"${o}/><rect x="22" y="16" width="56" height="14" rx="5" fill="url(#gYl)"${o}/><path d="M20 30Q50 44 80 30L76 40Q50 52 24 40Z" fill="url(#gBl)"${o}/><rect x="32" y="52" width="36" height="24" rx="5" fill="#fff7e8"${o}/>${T(50,69,'JAM',13,'#EF6B59')}<rect x="29" y="44" width="4" height="40" rx="2" fill="#fff" opacity=".45"/>`,
+soap:`<rect x="4" y="68" width="34" height="22" rx="8" fill="url(#gPk)"${o} transform="rotate(-8 21 79)"/><g transform="rotate(-16 50 70)">${hand}</g><g transform="translate(8 4) rotate(14 50 70)" opacity=".92">${hand}</g>${bub(30,50,6,0)}${bub(72,34,5,.5)}${bub(84,56,7,1)}${bub(54,24,4,1.4)}${bub(20,34,4,.9)}`,
+covered:`<ellipse cx="50" cy="78" rx="44" ry="12" fill="url(#gWh)"${o}/><ellipse cx="50" cy="68" rx="24" ry="8" fill="url(#gCr)"/><path d="M12 76Q12 32 50 32Q88 32 88 76Q50 86 12 76Z" fill="url(#gGy)" fill-opacity=".9"${o}/><circle cx="50" cy="26" r="6" fill="url(#gDk)"${o}/><path d="M22 64Q24 46 40 40" stroke="#fff" stroke-width="4" fill="none" opacity=".75"/>`,
+plate:`<ellipse cx="50" cy="74" rx="44" ry="18" fill="url(#gWh)"${o}/><ellipse cx="50" cy="72" rx="32" ry="11" fill="#e3ebf5"/><path d="M26 70Q30 46 50 46Q70 46 74 70Q50 78 26 70Z" fill="url(#gCr)"${o}/><circle cx="42" cy="62" r="5" fill="url(#gOr)"/><circle cx="58" cy="60" r="4.5" fill="url(#gGr)"/>${fly(28,34,'f1')}${fly(68,28,'f2')}${fly(52,16,'f3')}`,
+lunchbox:`<path d="M36 40V30Q36 22 50 22Q64 22 64 30V40" fill="none" stroke="#24324B" stroke-width="5"/><rect x="10" y="38" width="80" height="50" rx="9" fill="url(#gBl)"${o}/><rect x="16" y="46" width="68" height="34" rx="5" fill="#fff7e8"${o}/><path d="M50 46V80" stroke="#24324B" stroke-width="2.5"/><path d="M22 66L32 52L40 66Z" fill="url(#gYl)"${o}/><path d="M28 72L38 58L44 72Z" fill="url(#gYl)"${o}/><circle cx="60" cy="58" r="5" fill="url(#gRd)"${o}/><circle cx="73" cy="56" r="5" fill="url(#gPu)"${o}/><circle cx="68" cy="71" r="6" fill="url(#gPo)"${o}/><circle cx="58" cy="72" r="4.5" fill="url(#gPk)"${o}/>`,
+bin:`<path d="M24 34H76L70 90Q69 94 64 94H36Q31 94 30 90Z" fill="url(#gGr)"${o}/><path d="M38 44L40 86M50 44V86M62 44L60 86" stroke="#2f8a5f" stroke-width="3"/><path d="M34 32Q38 14 48 22Q56 8 66 32Z" fill="url(#gYl)"${o}/><path d="M42 30Q40 18 50 22Z" fill="url(#gRd)"/><g transform="rotate(-9 18 30)"><rect x="14" y="26" width="72" height="9" rx="4" fill="url(#gGr)"${o}/><rect x="42" y="19" width="16" height="7" rx="3" fill="url(#gGr)"${o}/></g><path d="M50 56q-8 6-6 14q10 0 12-10z" fill="#fff" opacity=".85"/>`,
+chef:`<circle cx="32" cy="28" r="12" fill="#fff"${o}/><circle cx="50" cy="20" r="14" fill="#fff"${o}/><circle cx="68" cy="28" r="12" fill="#fff"${o}/><circle cx="50" cy="60" r="27" fill="#ffd9b8"${o}/><rect x="30" y="28" width="40" height="15" rx="5" fill="#fff"${o}/><circle cx="40" cy="58" r="3.4" fill="#24324B"/><circle cx="60" cy="58" r="3.4" fill="#24324B"/><circle cx="34" cy="68" r="5" fill="#ff9a86" opacity=".6"/><circle cx="66" cy="68" r="5" fill="#ff9a86" opacity=".6"/><path d="M40 70Q50 80 60 70" stroke="#24324B" stroke-width="3" fill="none"/><path d="M28 84Q50 96 72 84L74 94Q50 104 26 94Z" fill="url(#gRd)"${o}/>`,
+trophy:`<path d="M28 14H72V40Q72 62 50 66Q28 62 28 40Z" fill="url(#gYl)" stroke="#b87400" stroke-width="3"/><path d="M28 20H14Q12 44 32 48M72 20H86Q88 44 68 48" fill="none" stroke="#e09a00" stroke-width="5"/><rect x="44" y="66" width="12" height="12" fill="url(#gYl)" stroke="#b87400" stroke-width="3"/><rect x="30" y="78" width="40" height="13" rx="4" fill="url(#gBr)"${o}/><rect x="37" y="81" width="26" height="7" rx="2" fill="#ffe08a"/><path d="M50 22l4.5 9.5 10.5 1.2-7.8 7 2.2 10.3L50 44.5 40.6 50l2.2-10.3-7.8-7 10.5-1.2Z" fill="#fff" opacity=".9"/><path d="M36 22Q34 40 42 52" stroke="#fff" stroke-width="4" opacity=".5" fill="none"/>`,
+star:`<path d="M50 8l12.5 26 28.5 4-20.7 19.9 5.1 28.4L50 73.8 24.6 86.3l5.1-28.4L9 38l28.5-4Z" fill="url(#gYl)" stroke="#d98f00" stroke-width="4"/>`,
+starOff:`<path d="M50 8l12.5 26 28.5 4-20.7 19.9 5.1 28.4L50 73.8 24.6 86.3l5.1-28.4L9 38l28.5-4Z" fill="#d9dfe8" stroke="#9aa7b8" stroke-width="4"/>`,
+ladle:`<path d="M80 10L46 56" stroke="#9aa7b8" stroke-width="7"/><path d="M80 10L46 56" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><path d="M26 54Q24 78 44 84Q62 80 60 60Q44 46 26 54Z" fill="url(#gGy)"${o}/>`
+};
+const svg=(k,c='')=>`<svg class="il ${c}" viewBox="0 0 100 100" aria-hidden="true">${I[k]}</svg>`;
+const IC={
+ snd:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+ mute:'<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3z" fill="currentColor"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>',
+ fs:'<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+ gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>'
+};
+const canFS=!!(document.documentElement.requestFullscreen||document.documentElement.webkitRequestFullscreen);
+const ctl=()=>`<div class="ctl"><button class="ic" data-a="snd" aria-label="Sound on or off">${prefs.sound?IC.snd:IC.mute}</button>${canFS?`<button class="ic" data-a="fs" aria-label="Fullscreen">${IC.fs}</button>`:''}</div>`;
+
+/* ===== 3. QUESTIONS (25 in 5 rounds) ===== */
+const RD=[
+{n:'Food Hunt',c:'#79C9A5',t:'#24324B',i:'carrot',d:'Where does our food come from?'},
+{n:'Little Chef',c:'#FFBF47',t:'#24324B',i:'pot',d:'Cooking methods and utensils'},
+{n:'Spot the Mistake',c:'#EF6B59',t:'#24324B',i:'covered',d:'Keep food and mealtimes safe'},
+{n:'Food Rescue',c:'#6379D8',t:'#fff',i:'fridge',d:'Illness, storing food and not wasting it'},
+{n:'Final Showdown',c:'#24324B',t:'#fff',i:'trophy',d:'A mix of everything. You can do it!'}];
+const TF=['True','False'];
+const Q=[
+{t:'pic',q:'Which of these foods comes from an animal?',o:[['carrot','Carrot'],['milk','Milk'],['potato','Potato'],['groundnuts','Groundnuts']],a:1,e:'Milk, eggs and fish come from animals. Carrots, potatoes and groundnuts come from plants.'},
+{t:'pic',q:'Which of these foods can be eaten raw after washing?',o:[['carrot','Carrot'],['potato','Potato'],['rice','Rice'],['egg','Egg']],a:0,e:'Carrots can be eaten raw after washing. Potatoes, rice and eggs must be cooked first.'},
+{t:'txt',s:'pot',q:'Which food needs cooking before we eat it?',o:['Rice','Grapes','Cucumber','Apple'],a:0,e:'Rice must be cooked. Fruits like grapes and apples can be eaten raw after washing.'},
+{t:'pic',q:'Which of these foods comes from a plant?',o:[['fish','Fish'],['egg','Egg'],['grapes','Grapes'],['milk','Milk']],a:2,e:'Grapes grow on plants. Fish, eggs and milk are foods that come from animals.'},
+{t:'txt',s:'carrot',q:'What should we do before eating raw vegetables?',o:['Wash them well with clean water','Keep them in the sun all day','Fry them in oil','Leave them uncovered'],a:0,e:'Washing removes dirt and germs. Always wash raw vegetables and fruits before eating.'},
+{t:'pic',q:'Which utensil is used to steam idlis?',o:[['steamer','Steamer'],['tawa','Tawa'],['fridge','Refrigerator'],['jar','Pickle jar']],a:0,e:'Idli and idiyappam are cooked in steam. Boiling uses hot water. A pressure cooker cooks food quickly with steam.'},
+{t:'txt',s:'groundnuts',q:'Which cooking method makes crunchy groundnuts?',o:['Roasting','Boiling','Steaming','Pressure cooking'],a:0,e:'Roasting uses dry heat on a pan or over a flame. Baking in an oven also uses dry heat.'},
+{t:'tf',s:'poori',q:'When poori is fried in hot oil, it puffs up and turns golden.',o:TF,a:0,e:'Frying cooks food in hot oil. A poori puffs up because steam builds up inside it.'},
+{t:'pic',q:'Which utensil is best for making dosa?',o:[['tawa','Tawa'],['pot','Cooking pot'],['steamer','Steamer'],['jar','Pickle jar']],a:0,e:'Dosa batter spreads on a flat, hot tawa and cooks quickly.'},
+{t:'sit',s:'solar',q:'Dev wants to cook using only heat from the Sun. What should he use?',o:['A solar cooker','A pressure cooker','A microwave oven','A clay pot on a fire'],a:0,e:'A solar cooker uses sunlight, so it saves fuel and makes no smoke. A microwave oven cooks with waves, not sunlight.'},
+{t:'mist',s:'plate',q:'Look at the picture. What is the mistake?',o:['The food is not covered, so flies can sit on it','The plate is too small','The food is too cold','There is too much rice'],a:0,e:'Food should be covered to protect it from dust and insects. Flies spread germs.'},
+{t:'mist',s:'soap',q:'Aman wants to start eating, but his hands are dirty. What should he do first?',o:['Wash his hands with soap and water','Wipe his hands on his shirt','Shake his hands dry','Start eating at once'],a:0,e:'Wash hands with soap and clean water before every meal to remove germs.'},
+{t:'tf',s:'carrot',q:'Rani cuts the vegetables first and washes them after. This is the right way.',o:TF,a:1,e:'Wash vegetables first, then cut them. If we cut first, dirt and germs can get inside.'},
+{t:'mist',s:'lunchbox',q:'Meera\'s lunchbox has chips, sweets and cookies. What is the best change?',o:['Add fruit and home-cooked food, and have less junk','Add more chips','Add more sweets','Take no food at all'],a:0,e:'Junk food does not give the body what it needs. Pack fruits, vegetables and home-cooked food.'},
+{t:'sit',s:'jam',q:'Kabir finds an old jam bottle. Its date shows it expired last year. What should he do?',o:['Not eat it and tell an adult','Eat a little to taste it','Give it to a friend','Eat it with bread'],a:0,e:'Expired food can make us ill. Oil used again and again for frying is also unhealthy, so use fresh oil.'},
+{t:'pic',q:'Raju has a fever and a weak tummy. Which food should he avoid?',o:[['porridge','Rice porridge'],['idli','Steamed idli'],['poori','Fried poori'],['apple','Apple']],a:2,e:'When ill, eat light foods like rice porridge and steamed idli, and drink tender coconut water. Avoid oily fried foods.'},
+{t:'txt',s:'jar',q:'Pickles stay good for a long time because they are kept with...',o:['Oil and salt','Ice and water','Milk and sugar','Curd and rice'],a:0,e:'Oil and salt stop germs from growing, so pickles last for months.'},
+{t:'sit',s:'fridge',q:'Mother brings fresh fruits and vegetables home. Where should she keep them to stay fresh longer?',o:['In the refrigerator','On the floor in the sun','Next to the hot stove','Out in the rain'],a:0,e:'Cold air in a refrigerator slows down spoiling, so fruits and vegetables stay fresh longer.'},
+{t:'txt',s:'chillies',q:'How can red chillies and fish be kept for many months?',o:['By drying them in the sun','By keeping them wet','By leaving them in the open all night','By boiling them again and again'],a:0,e:'Drying removes water, so germs cannot grow. Red chillies and fish are dried to store them.'},
+{t:'tf',s:'jam',q:'In canning, food is kept in airtight containers or cans so that it stays good for a long time.',o:TF,a:0,e:'Jam and juice are often canned. Safe extra food can also be shared with others, so no food is wasted.'},
+{t:'txt',s:'pot',q:'Which is a benefit of cooking food?',o:['Cooked food is soft, tasty and safer to eat','Cooking makes food cold','Cooking turns food back into raw food','Cooking makes all food hard'],a:0,e:'Cooking makes food soft, tasty and easy to digest. Heat also kills many germs.'},
+{t:'txt',s:'steamer',q:'Which cooking method uses moist heat from steam or hot water?',o:['Steaming','Roasting','Baking','Frying'],a:0,e:'Boiling, steaming and pressure cooking use moist heat. Roasting and baking use dry heat, and frying uses hot oil.'},
+{t:'pic',q:'Which one is an ancient cooking utensil?',o:[['claypot','Clay pot'],['cooker','Pressure cooker'],['solar','Solar cooker'],['fridge','Refrigerator']],a:0,e:'Clay pots were used long ago and are still used today. Pressure cookers and solar cookers are modern.'},
+{t:'sit',s:'bin',q:'There are five people at home, but Riya cooks for ten. What could she do next time?',o:['Cook only enough for five and share extra safe food','Cook even more food','Throw the extra food in the bin','Eat all the food herself'],a:0,e:'Cook only what is needed. Safe extra food can be shared with others, so food is not wasted.'},
+{t:'tf',s:'rice',q:'World Hunger Day is observed on 28 May.',o:TF,a:0,e:'World Hunger Day on 28 May reminds us that many people go hungry. We should share food and never waste it.'}
+];
+Q.forEach((q,i)=>q.r=Math.floor(i/5));
+const TL={pic:'Picture Pick',txt:'Quick Quiz',tf:'True or False',mist:'Spot the Mistake',sit:'Situation'};
+/* ===== 3b. CLASS-MODE QUESTION BANK (generated; each student gets different questions) ===== */
+Q.forEach((q,i)=>{q.k=i<20?Math.floor(i/5):[1,1,1,3,3][i-20]});
+const TPN=['Food sources','Cooking & utensils','Food safety & hygiene','Storing food & no waste'],TIP=['Remember: plants give fruits, vegetables and grains. Milk, eggs, fish and meat come from animals.','Remember: boiling and steaming use moist heat, roasting and baking use dry heat, frying uses hot oil.','Remember: wash hands, wash vegetables before cutting, cover food and check expiry dates.','Remember: dry, pickle, can or chill food to keep it fresh. Cook only what you need and share extra.'];
+const cap=s=>s[0].toUpperCase()+s.slice(1),W=s=>s.split(','),GQ=[],pk=(a,n,x)=>shuf(a.filter(y=>y!==x)).slice(0,n);
+const mc=(k,q,r,w,e)=>GQ.push({t:'txt',k,r:k,q,o:[r,...w],a:0,e}),tf=(k,q,v,e)=>GQ.push({t:'tf',k,r:k,q,o:TF,a:v?0:1,e});
+const PL=W('carrot,potato,rice,wheat,groundnuts,grapes,apple,tomato,banana,mango,spinach,cabbage,cauliflower,peas,brinjal,ladyfinger,coconut,orange,papaya,guava,radish,beetroot,pumpkin,cucumber,onion,maize,lentils,chickpeas,jackfruit,pineapple,watermelon,pomegranate,capsicum,sweet potato,turnip,lemon,sugarcane,cashew nuts,almonds,ginger,garlic,ragi,bajra,mint leaves,coriander leaves,bottle gourd,beans,mustard seeds'),AN=W('milk,egg,fish,chicken,mutton,prawns,honey,curd,butter,ghee,paneer,cheese');
+PL.forEach((x,i)=>{mc(0,'Which of these foods comes from a plant?',x,pk(AN,3),`${cap(x)} grows on a plant. Milk, eggs, fish and meat come from animals.`);mc(0,'Which of these foods does NOT come from an animal?',x,pk(AN,3),`${cap(x)} is a plant food, not an animal food.`);i%2?tf(0,`${cap(x)} comes from an animal.`,0,`${cap(x)} comes from a plant.`):tf(0,`${cap(x)} comes from a plant.`,1,`${cap(x)} grows on a plant.`)});
+AN.forEach((x,i)=>{mc(0,'Which of these foods comes from an animal?',x,pk(PL,3),`${cap(x)} is an animal food. Fruits, vegetables and grains come from plants.`);mc(0,'Which of these foods does NOT come from a plant?',x,pk(PL,3),`${cap(x)} is an animal food, not a plant food.`);i%2?tf(0,`${cap(x)} comes from a plant.`,0,`${cap(x)} comes from an animal.`):tf(0,`${cap(x)} comes from an animal.`,1,`${cap(x)} is an animal food.`)});
+const RAW=W('carrot,cucumber,tomato,apple,banana,grapes,guava,papaya,orange,radish,beetroot,watermelon,mango,pomegranate,pineapple,coriander leaves'),CK=W('rice,potato,lentils,chickpeas,egg,fish,chicken,mutton,prawns,brinjal,ladyfinger,pumpkin,sweet potato,wheat flour');
+RAW.forEach(x=>{mc(1,'Which of these foods can be eaten raw after washing?',x,pk(CK,3),`${cap(x)} can be eaten raw after washing. Rice, eggs and fish must be cooked.`);tf(1,`${cap(x)} can be eaten raw after washing.`,1,`Yes. Wash ${x} well before eating it raw.`)});
+CK.forEach(x=>{mc(1,'Which of these foods must be cooked before we eat it?',x,pk(RAW,3),`${cap(x)} must be cooked first. Fruits like apples and grapes can be eaten raw after washing.`);tf(1,`${cap(x)} is safe to eat raw, without cooking.`,0,`${cap(x)} must be cooked before eating.`)});
+const MD={Boiling:['noodles','tea','eggs in the shell'],Steaming:['idli','idiyappam','dhokla','momos'],Frying:['poori','pakora','samosa','french fries','jalebi','vada'],Roasting:['crunchy groundnuts','corn on the cob (bhutta)','sweet potato in hot embers'],Baking:['cake','bread','biscuits','pizza']},ME='Boiling and steaming use moist heat. Roasting and baking use dry heat. Frying uses hot oil.';
+Object.entries(MD).forEach(([m,ds])=>ds.forEach(d=>{const o=Object.values(MD).flat().filter(y=>!ds.includes(y));mc(1,`Which cooking method is used to make ${d}?`,m,pk(Object.keys(MD),3,m),`${cap(d)} is made by ${m.toLowerCase()}. ${ME}`);mc(1,`Which of these foods is made by ${m.toLowerCase()}?`,d,pk(o,3),`${cap(d)} is made by ${m.toLowerCase()}. ${ME}`)}));
+const UT=[['tawa','make dosa or roti'],['steamer','steam idlis'],['kadhai','fry pakoras'],['ladle','serve dal'],['rolling pin','roll out roti dough'],['knife','cut vegetables'],['strainer','separate tea leaves from tea'],['grater','grate a carrot'],['tongs','lift a hot roti safely'],['refrigerator','keep milk cold'],['oven','bake a cake'],['pressure cooker','cook rice and dal quickly'],['solar cooker','cook food using sunlight'],['mixer grinder','grind masala']];
+UT.forEach(([u,w])=>{mc(1,`Which utensil would you use to ${w}?`,cap(u),pk(UT.map(z=>cap(z[0])),3,cap(u)),`Use a ${u} to ${w}.`);mc(1,`What is a ${u} used for?`,cap(w),pk(UT.map(z=>cap(z[1])),3,cap(w)),`A ${u} is used to ${w}.`)});
+const PM=['Drying','Pickling','Canning','Keeping it cold'];
+[['raisins',0],['dried fish',0],['dried red chillies',0],['mango pickle',1],['lemon pickle',1],['mixed vegetable pickle',1],['jam',2],['canned pineapple slices',2],['canned fruit juice',2],['fresh milk',3],['curd',3]].forEach(([x,m])=>mc(3,`Which method keeps ${x} good for a long time?`,PM[m],pk(PM,3,PM[m]),`${cap(x)} stays good by ${PM[m].toLowerCase()}.`));
+['2|1|We should wash our hands with soap before eating.|Soap removes germs from our hands.','2|0|It is fine to eat food that has fallen on a dirty floor.|Dirt and germs stick to food on the floor.','2|1|Cooked food should be kept covered.|Covers keep out flies, dust and insects.','2|0|We should cut vegetables first and wash them after.|Wash vegetables first, then cut them.','2|1|We should check the expiry date on packed food.|Expired food can make us ill.','2|0|Food kept open in dust and flies is safe to eat.|Open food collects dust and germs.','2|1|Drinking water should be clean, boiled or filtered.|Clean water prevents tummy illness.','2|1|Raw fruits should be washed before we eat them.|Washing removes dirt and germs.','2|0|Food that smells bad is good to eat.|A bad smell means the food has spoiled.','2|1|We should wash our hands after using the toilet.|This stops germs from reaching our food.','2|0|Flies sitting on food are harmless.|Flies carry germs from dirty places.','2|1|Cooking utensils should be washed clean before use.|Dirty utensils spread germs.','2|1|A healthy meal has fruits, vegetables and home-cooked food.|Our body needs many kinds of food.','2|0|Chips and sweets are the best food to eat every day.|Junk food does not give the body what it needs.','3|1|A refrigerator keeps fruits and vegetables fresh for longer.|Cold air slows down spoiling.','3|0|Cooked food stays fresh if left in the hot sun all day.|Heat helps germs grow and food spoils.','3|1|Drying red chillies in the sun helps us store them.|Drying removes water, so germs cannot grow.','3|1|Safe extra food can be shared so it is not wasted.|Sharing food stops wastage.','3|0|We should always cook much more food than we need.|Extra food gets wasted.','3|1|Light food like rice porridge is good when we have a weak tummy.|Light food is easy to digest.','3|0|Oily fried food is the best choice when we have a weak tummy.|Oily food is hard to digest.','3|1|Pickles last long because of oil and salt.|Oil and salt stop germs from growing.','3|0|Oil used again and again for frying is safe.|Oil used again and again is unhealthy.','3|1|We should take only as much food as we can eat.|This avoids wasting food.','3|1|Tender coconut water is good to drink when we are ill.|It helps the body when we are weak.','1|1|Cooking makes food soft and easier to digest.|Cooked food is soft, tasty and easy to digest.','1|1|Heat from cooking kills many germs.|This makes cooked food safer.','1|0|Roasting and baking use moist heat.|Roasting and baking use dry heat.','1|1|A solar cooker cooks food using heat from the Sun.|It saves fuel and makes no smoke.','1|0|Idlis are cooked by frying in hot oil.|Idlis are cooked in steam.','1|1|A pressure cooker cooks food quickly using steam.|Steam trapped inside cooks the food fast.','1|0|Clay pots are very new utensils.|Clay pots were used long ago.','1|1|Boiling means cooking food in hot water.|Boiling uses moist heat.','0|1|Honey is made by bees.|Honey comes from an animal, the bee.','0|0|Fish is a plant food.|Fish comes from water animals.','0|1|Paneer and curd are made from milk.|Milk comes from animals.','0|1|Spinach and cabbage are vegetables that come from plants.|Leafy vegetables grow on plants.'].forEach(z=>{const[k,v,q,e]=z.split('|');tf(+k,q,v==='1',e)});
+const ALLQ=Q.concat(GQ);
+
+
+/* ===== 4. SOUND (Web Audio, starts after first touch) ===== */
+const Au={c:null,
+ init(){try{if(!this.c){const A=window.AudioContext||window.webkitAudioContext;if(A)this.c=new A()}if(this.c&&this.c.state==='suspended')this.c.resume()}catch(e){}},
+ t(f,d,s=0,v=.15,ty='sine'){const c=this.c;if(!c)return;const a=c.createOscillator(),g=c.createGain(),n=c.currentTime+s;a.type=ty;a.frequency.value=f;g.gain.setValueAtTime(.0001,n);g.gain.exponentialRampToValueAtTime(v,n+.02);g.gain.exponentialRampToValueAtTime(.0001,n+d);a.connect(g);g.connect(c.destination);a.start(n);a.stop(n+d+.05)},
+ play(k){if(!prefs.sound||!this.c)return;try{
+  if(k==='click')this.t(620,.07,0,.07,'triangle');
+  if(k==='good')[523,659,784,1047].forEach((f,i)=>this.t(f,.18,i*.08,.14));
+  if(k==='bad'){this.t(300,.2,0,.09,'triangle');this.t(240,.26,.13,.09,'triangle')}
+  if(k==='round')[523,659,784,1047,784,1047].forEach((f,i)=>this.t(f,.22,i*.1,.13,'triangle'));
+  if(k==='win')[523,659,784,1047,784,1047,1319,1568].forEach((f,i)=>this.t(f,.3,i*.13,.14,'triangle'));
+ }catch(e){}}
+};
+
+/* ===== 5. PARTICLES (canvas) ===== */
+const cv=$('#fx'),cx=cv.getContext('2d');let P=[],raf=0;
+const fit=()=>{cv.width=innerWidth;cv.height=innerHeight};fit();addEventListener('resize',fit);
+const COL=['#FFBF47','#EF6B59','#79C9A5','#6379D8','#ffffff','#ff9a3c'];
+function spawn(x,y,n,sp,g,life){for(let i=0;i<n;i++){const a=Math.random()*6.283,s=Math.random()*sp+sp*.3;P.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-sp*.4,g,l:life+rnd(20),r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COL[rnd(COL.length)],z:6+Math.random()*7,s:rnd(2)})}kick()}
+function kick(){if(!raf)raf=requestAnimationFrame(loop)}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);P=P.filter(p=>p.l>0&&p.y<cv.height+40);for(const p of P){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.l--;p.r+=p.vr;cx.save();cx.globalAlpha=Math.min(1,p.l/18);cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;if(p.s)cx.fillRect(-p.z/2,-p.z/3,p.z,p.z*.6);else{cx.beginPath();cx.arc(0,0,p.z/2.2,0,7);cx.fill()}cx.restore()}raf=P.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+function burst(el,n=34){const r=el.getBoundingClientRect();spawn(r.left+r.width/2,r.top+r.height/2,RM?6:n,9,.35,45)}
+function confetti(ms=3200){if(RM){spawn(innerWidth/2,innerHeight/3,20,8,.3,60);return}let t=0;const id=setInterval(()=>{for(let k=0;k<3;k++)spawn(Math.random()*innerWidth,-10,1,3,.12,160);if(++t*120>ms)clearInterval(id)},120);spawn(innerWidth*.2,innerHeight*.6,40,12,.3,70);spawn(innerWidth*.8,innerHeight*.6,40,12,.3,70)}
+function countTo(el,a,b,ms=1200){if(!el)return;if(RM){el.textContent=b.toLocaleString();return}const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/ms);el.textContent=Math.round(a+(b-a)*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)}
+
+/* ===== 6. CLASS MODE (Firebase) ===== */
+const CC={code:'',lib:null,sel:[],merge:false,msg:'',busy:false,qn:10,timer:false,mode:'fair',mt:'',mn:''};
+try{const n=+localStorage.getItem('fp_qn');if([5,10,15,20].includes(n))CC.qn=n;CC.timer=localStorage.getItem('fp_timer')==='1'}catch(e){}
+try{CC.code=fmtC(localStorage.getItem('pk_code')||'')}catch(e){}
+const CL={active:false,players:[],qn:10,timer:false,dl:0,order:[],pi:0,mode:'fair',sched:[],ptr:0,cur:null,left:0};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function fsv(v){if(!v)return null;if('stringValue'in v)return v.stringValue;if('integerValue'in v)return +v.integerValue;if('doubleValue'in v)return v.doubleValue;if('booleanValue'in v)return v.booleanValue;if('timestampValue'in v)return v.timestampValue;if('arrayValue'in v)return(v.arrayValue.values||[]).map(fsv);if('mapValue'in v){const r={},f=v.mapValue.fields||{};for(const k in f)r[k]=fsv(f[k]);return r}return null}
+const SKIP=/^(code|title|created|updated|owner|teacher|settings|scores?|log|history|mode|plan|ts|time|version|pin|password|id)$/i;
+const GEN=/^(students?|names?|members|roster|list|players)$/i;
+function addN(out,t,n){n=String(n==null?'':n).trim();if(!n)return;t=String(t||'Class');(out[t]=out[t]||[]);if(!out[t].includes(n))out[t].push(n)}
+function walk(v,lab,out,d){
+ if(v==null||d>5)return;
+ if(Array.isArray(v)){v.forEach(x=>{
+  if(typeof x==='string')addN(out,lab,x);
+  else if(x&&typeof x==='object'){
+   const nm=x.name||x.studentName||x.student||x.fullName,sub=x.students||x.names||x.members||x.roster||x.list,grp=x.section||x.team||x.class||x.group||lab;
+   if(sub)walk(sub,(typeof nm==='string'&&nm)||grp,out,d+1);else if(typeof nm==='string')addN(out,grp,nm);else walk(x,lab,out,d+1)}
+ });return}
+ if(typeof v==='object'){const ks=Object.keys(v);
+  if(lab&&ks.length&&ks.every(k=>typeof v[k]==='string')&&!SKIP.test(lab)){ks.forEach(k=>addN(out,lab,v[k]));return}
+  ks.forEach(k=>{if(SKIP.test(k))return;walk(v[k],GEN.test(k)?lab:k,out,d+1)})}
+}
+async function loadCode(){
+ const c=CC.code.replace(/[^A-Za-z0-9]/g,'').toUpperCase();
+ if(c.length<6){CC.msg='Please type the full class code.';return teach()}
+ CC.busy=true;CC.msg='Loading class...';teach();
+ try{
+  let r;try{r=await fetch(fbUrl(c))}catch(e){throw new Error('Could not reach the class database. Please check the internet.')}
+  if(r.status===404)throw new Error('Class code not found. Please check the code.');
+  if(!r.ok)throw new Error('Could not load the class (error '+r.status+').');
+  const d=await r.json(),plain={};for(const k in(d.fields||{}))plain[k]=fsv(d.fields[k]);
+  const out={};let lb=null;try{lb=JSON.parse(plain.lib)}catch(e){}
+  if(lb&&typeof lb==='object'&&!Array.isArray(lb)){Object.keys(lb).forEach(k=>{const c=lb[k];if(c&&Array.isArray(c.g))c.g.slice(0,c.n||c.g.length).forEach(g=>String((g&&g.txt)||'').split(/[,;\n]+/).forEach(x=>addN(out,k,x)))})}
+  if(!Object.keys(out).length)walk(plain,'',out,0);
+  Object.keys(out).forEach(k=>{if(!out[k].length)delete out[k]});
+  const keys=Object.keys(out);
+  if(!keys.length)throw new Error('No student names found in this class. You can type the names below.');
+  CC.lib=Object.assign({},out);CC.sel=keys.slice();CC.msg='';
+  try{localStorage.setItem('pk_code',c)}catch(e){}
+ }catch(e){CC.lib=null;CC.msg=e.message}
+ CC.busy=false;teach();
+}
+function buildPlan(){
+ const teams=[...new Set(CL.players.map(p=>p.team))],by=t=>CL.players.filter(p=>p.team===t&&p.present);
+ CL.sched=[];
+ if(CL.mode==='lcm'&&teams.length>1){
+  const sz=teams.map(t=>by(t).length).filter(n=>n>0),L=sz.reduce((a,b)=>a*b/gcd(a,b),1);
+  if(sz.length>1&&L*sz.length<=80){for(let k=0;k<L;k++)teams.forEach(t=>{const m=by(t);if(m.length)CL.sched.push(m[k%m.length].id)})}
+  else CL.mode='fair'}
+}
+function pickNext(){
+ const pr=CL.players.filter(p=>p.present);if(!pr.length)return null;
+ return pr.filter(p=>!p.turns).sort((a,b)=>a.ord-b.ord)[0]||null;
+}
+function teamStats(){
+ const m={};CL.players.forEach(p=>{if(!p.present&&!p.turns)return;const t=m[p.team]||(m[p.team]={n:p.team,s:0,c:0,a:0,sz:0});t.s+=p.score;t.c+=p.correct;t.a+=p.answered;t.sz++});
+ const r=Object.values(m).map(t=>(t.avg=t.sz?t.s/t.sz:0,t));
+ return r.sort((a,b)=>CL.mode==='lcm'?b.s-a.s:b.avg-a.avg);
+}
+
+/* ===== 7. GAME STATE ===== */
+let G=null,tm=0,tk=0;
+function newGame(cls){
+ const qs=Q.map((q,i)=>({...q,n:i,opts:q.t==='tf'?[{l:'True',ok:q.a===0},{l:'False',ok:q.a===1}]:shuf(q.o.map((x,j)=>({k:Array.isArray(x)?x[0]:null,l:Array.isArray(x)?x[1]:x,ok:j===q.a})))}));
+ G={qs,i:0,ri:-1,score:0,correct:0,wrong:0,streak:0,best:0,rc:[0,0,0,0,0],stars:[0,0,0,0,0],wrongs:[],locked:false,cls:!!cls,name:cls?'':st.get('fp_name','')};
+ G.N=cls?CL.qn:25;if(cls){CL.cur=null;CL.left=0;G.qs=[]}
+}
+const go=h=>{V.innerHTML=h;$$('#mod').forEach(m=>m.remove())};
+function startSolo(){newGame(false);step()}
+function saveCfg(){try{localStorage.setItem('fp_qn',CC.qn);localStorage.setItem('fp_timer',CC.timer?'1':'0')}catch(e){}}
+const mmss=n=>Math.floor(n/60)+':'+String(n%60).padStart(2,'0');
+function expTime(n,qn,tmr){const per=(tmr?Math.min(qn*20,120):qn*20)+15,m=Math.ceil(n*per/60);return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'}
+const mk=q=>({...q,opts:q.t==='tf'?q.o.map((l,j)=>({k:null,l,ok:j===q.a})):shuf(q.o.map((x,j)=>({k:Array.isArray(x)?x[0]:null,l:Array.isArray(x)?x[1]:x,ok:j===q.a})))});
+function drawQs(n){const out=[];while(out.length<n){if(CL.pi>=CL.order.length){CL.order=shuf(ALLQ.map((_,i)=>i));CL.pi=0}const id=CL.order[CL.pi++];if(!out.includes(id))out.push(id)}return out.map(i=>ALLQ[i])}
+function startClass(){newGame(true);CL.order=shuf(ALLQ.map((_,i)=>i));CL.pi=0;handoff()}
+function beginTurn(){const p=CL.cur;p.tp={};G.qs=drawQs(CL.qn).map(mk);G.i=0;G.score=G.correct=G.wrong=G.streak=0;CL.dl=Date.now()+120000;startTick();showQ()}
+function startTick(){clearInterval(tk);if(!CL.timer)return;tk=setInterval(()=>{const l=Math.max(0,Math.ceil((CL.dl-Date.now())/1000)),e=$('#tmr');if(e){e.innerHTML='Time <b>'+mmss(l)+'</b>';e.style.background=l<=15?'#ffd0c8':'#fff'}if(l<=0){clearInterval(tk);turnEnd(true)}},500)}
+function turnEnd(up){
+ clearInterval(tk);const p=CL.cur;if(!p)return;const N=CL.qn,c=G.correct,tp=p.tp,ks=Object.keys(tp).map(Number),done=ks.reduce((a,k)=>a+tp[k][1],0),pc=c/N,s=pc>=.8?3:pc>=.5?2:1,r=k=>tp[k][0]/tp[k][1];
+ const sg=ks.filter(k=>r(k)>=.7),wk=ks.filter(k=>r(k)<.6),L=a=>a.length?a.map(k=>TPN[k]).join(', '):'none yet',more=CL.players.some(x=>x.present&&!x.turns);
+ go(`<div class="scr mid"><div class="card"><div class="eb">${up?'Time is up!':'Quiz complete!'}</div><h2>${esc(p.name)}</h2><div class="bigc">${c} / ${N} correct</div><div class="stars">${[0,1,2].map(k=>`<span class="s ${k<s?'':'off'}" style="--d:${k*.35+.3}s">${svg(k<s?'star':'starOff')}</span>`).join('')}</div><p>${pc>=.8?'Superb! You are a food star!':pc>=.5?'Great effort! Keep growing!':'Good try! Practise and you will improve!'}${up&&done<N?' You answered '+done+' of '+N+' in time.':''}</p><div class="rr" style="text-align:left;width:100%"><div><b>Strong points:</b> ${L(sg)}</div><div><b>Work on:</b> ${L(wk)}</div>${wk.slice(0,2).map(k=>`<div class="sm">${TIP[k]}</div>`).join('')}</div><button class="btn" data-a="nextstu">${more?'Next Student':'Class Leaderboard'}</button></div></div>`);
+ Au.play(pc>=.5?'win':'round');confetti(pc>=.5?3000:1500);
+}
+function classEnd(){clearInterval(tk);CL.cur=null;Au.play('win');confetti();board()}
+function step(){
+ clearTimeout(tm);
+ if(G.i>=25)return finish();
+ if(G.i%5===0&&G.ri<G.i/5)return intro();
+ if(G.cls&&CL.left<=0)return handoff();
+ showQ();
+}
+function intro(){
+ const r=G.i/5,R=RD[r];G.ri=r;
+ go(`<div class="scr rin" data-a="skip" style="--ac:${R.c};--tx:${R.t}"><div class="slab"><div class="rn">Round ${r+1} of 5</div>${svg(R.i)}<h1>${R.n}</h1><p>${R.d}</p></div></div>`);
+ Au.play('round');tm=setTimeout(step,2000);
+}
+function handoff(keep){
+ if(!(keep&&CL.cur&&CL.cur.present)){
+  const p=pickNext();if(!p)return CL.players.some(x=>x.answered)?classEnd():noOne();p.turns++;CL.cur=p}
+ const p=CL.cur,multi=new Set(CL.players.map(x=>x.team)).size>1;
+ go(`<div class="scr mid hand"><div class="card"><div class="eb">Next up</div><div class="who">${esc(p.name)}</div>${multi?`<div class="tm">${esc(p.team)}</div>`:''}<p>Answer ${CL.qn} questions${CL.timer?' in 2 minutes':''}. Everyone else can help quietly.</p><button class="btn start" data-a="ready">Ready!</button><div class="row"><button class="sb" data-a="absent">Absent today</button><button class="sb" data-a="manage" data-f="hand">Attendance</button></div></div></div>`);
+}
+function noOne(){go(`<div class="scr mid"><div class="card"><h2>No students are present</h2><p>Tick at least one student to continue.</p><div class="row"><button class="btn" data-a="manage" data-f="hand">Attendance</button><button class="btn w" data-a="home">Return Home</button></div></div></div>`)}
+let MB='teach';
+function manage(b){MB=(b&&b.dataset&&b.dataset.f)||'teach';
+ const d=document.createElement('div');d.id='mod';
+ d.innerHTML=`<div class="mc"><h2>Attendance</h2><p class="sm">Untick absent students. Absent students are not called again in this session.</p><button class="sb" data-a="allp">All present</button>${CL.players.map(p=>`<label class="chk"><input type="checkbox" data-pr="${p.id}" ${p.present?'checked':''}> ${esc(p.name)} <small>${esc(p.team)}</small></label>`).join('')}<button class="btn" data-a="mgdone">Done</button></div>`;
+ document.body.appendChild(d);
+}
+function showQ(){
+ const q=G.qs[G.i],R=RD[G.cls?q.k:q.r],L='ABCD',big=q.t==='mist'||q.t==='sit';G.locked=false;
+ const sc=q.s?svg(q.s,'scn'):'';
+ const ans=q.opts.map((x,i)=>q.t==='pic'?`<button class="ans pic c${i}" data-a="pick" data-i="${i}"><b class="ltr">${L[i]}</b>${svg(x.k)}<span>${esc(x.l)}</span></button>`:q.t==='tf'?`<button class="ans tf t${i}" data-a="pick" data-i="${i}">${x.l}</button>`:`<button class="ans c${i}" data-a="pick" data-i="${i}"><b class="ltr">${L[i]}</b><span>${esc(x.l)}</span></button>`).join('');
+ const p=G.cls?CL.cur:null,pl=p?`<div class="pill">${esc(p.name)} <small>${esc(p.team)}</small></div>`:(G.name?`<div class="pill">${esc(G.name)}</div>`:'');
+ go(`<div class="scr qs" style="--ac:${R.c};--tx:${R.t}"><div class="hd"><div class="rt">${svg(R.i)}<span>${R.n}</span></div><div class="qn">Question ${G.i+1} of ${G.N}</div>${pl}<div class="sp"></div>${G.cls&&CL.timer?`<div class="pill" id="tmr">Time <b>${mmss(Math.max(0,Math.ceil((CL.dl-Date.now())/1000)))}</b></div>`:''}<div class="pill">Score <b id="sc">${G.score}</b></div><div class="pill">Streak <b>${G.streak}</b></div>${ctl()}</div><div class="prog"><i style="width:${G.i/G.N*100}%"></i></div><div class="m ${q.t} ${big?'big':''}"><div class="qc"><span class="bdg">${TL[q.t]}</span><h2>${esc(q.q)}</h2>${!big?sc:''}</div>${big?`<div class="sw">${sc.replace('scn','')}</div>`:''}<div class="aw ${q.t}" id="aw">${ans}</div></div><div class="fbk" id="fbk"></div></div>`);
+}
+function pick(b){
+ if(G.locked)return;G.locked=true;
+ const q=G.qs[G.i],i=+b.dataset.i,x=q.opts[i],ok=x.ok,ci=q.opts.findIndex(z=>z.ok),btn=$$('.ans');
+ $('#aw').classList.add('lk');$('.prog i').style.width=((G.i+1)/G.N*100)+'%';
+ const p=G.cls?CL.cur:null;
+ if(p){p.answered++;if(ok){p.score+=100;p.correct++}const t=p.tp[q.k]||(p.tp[q.k]=[0,0]);t[1]++;if(ok)t[0]++}
+ btn.forEach((z,k)=>{if(k!==i&&!(k===ci))z.classList.add('dim')});
+ if(ok){
+  G.correct++;G.rc[q.r]++;G.streak++;G.best=Math.max(G.best,G.streak);
+  const s0=G.score;G.score+=100;b.classList.add('ok');Au.play('good');burst(b);
+  const sp=$('#sc');countTo(sp,s0,G.score,500);sp.parentElement.classList.add('pop');
+  if(G.streak===3||G.streak%5===0)streak(G.streak);
+ }else{
+  G.wrong++;G.streak=0;b.classList.add('no');btn[ci].classList.add('rev');Au.play('bad');
+  G.wrongs.push({q,who:p?p.name:'',team:p?p.team:''});
+ }
+ const last=G.cls?G.i===G.N-1:G.i%5===4;
+ const f=$('#fbk');
+ f.innerHTML=`<div class="ft ${ok?'':'n'}"><b>${ok?'Correct! +100':'Good try!'}</b> ${ok?'':'The answer is <b>'+esc(q.opts[ci].l)+'</b>. '}${esc(q.e)}</div><button class="btn nx" data-a="next">${last?(G.cls?'See My Marks':'Round Results'):'Next Question'}</button>`;
+ f.classList.add('show');
+}
+function streak(n){
+ const d=document.createElement('div');d.className='stk';d.textContent=n+' in a row!';document.body.appendChild(d);
+ setTimeout(()=>d.remove(),1700);if(!RM){spawn(innerWidth/2,innerHeight*.3,50,11,.3,60)}
+}
+function roundEnd(r){
+ const c=G.rc[r],s=c>=5?3:c>=3?2:1,R=RD[r];G.stars[r]=s;
+ const msg=c===5?'Perfect round! You are a food star.':c===4?'Fantastic work! Almost perfect.':c===3?'Great effort! You are getting stronger.':'Keep going! Every question teaches us something new.';
+ go(`<div class="scr rend" style="--ac:${R.c}"><div class="card"><div class="hdr">${svg(R.i)}</div><h2>Round ${r+1} Complete!</h2><h3>${R.n}</h3><div class="bigc">${c} / 5 correct</div><div class="stars">${[0,1,2].map(k=>`<span class="s ${k<s?'':'off'}" style="--d:${k*.35+.3}s">${svg(k<s?'star':'starOff')}</span>`).join('')}</div><p>${msg}</p><button class="btn" data-a="nextround">${r<4?'Next Round':'See Final Results'}</button></div></div>`);
+ Au.play('round');if(c>=3)confetti(1200);
+}
+function title(){const c=G.correct;return c>=23?'Food Champion':c>=19?'Super Chef':c>=15?'Food Explorer':'Growing Chef'}
+function finish(){
+ CL.cur=null;CL.left=0;
+ if(!G.cls){const b=st.get('fp_best',0);if(G.score>b)st.set('fp_best',G.score)}
+ fin(false);
+}
+function fin(replay){
+ const pct=Math.round(G.correct/25*100),sum=G.stars.reduce((a,b)=>a+b,0);
+ go(`<div class="scr fin"><div class="fl"><div class="tro">${svg('trophy')}</div><h1>${title()}</h1>${G.name&&!G.cls?`<p class="sm">Well played, ${esc(G.name)}!</p>`:''}<div class="sc">Score <b id="fs">${replay?G.score.toLocaleString():0}</b> / 2,500</div></div><div class="fr"><div class="stg"><div class="sx"><b>${G.correct} / 25</b><span>Correct answers</span></div><div class="sx"><b>${G.wrong}</b><span>To review</span></div><div class="sx"><b>${pct}%</b><span>Accuracy</span></div><div class="sx"><b>${G.best}</b><span>Best streak</span></div><div class="sx"><b>${sum} / 15</b><span>Stars earned</span></div><div class="sx"><b>${G.score.toLocaleString()}</b><span>Points</span></div></div><div class="rr">${RD.map((R,k)=>`<div class="rl"><span>${R.n}</span><div class="bar"><i style="width:${G.rc[k]/5*100}%;background:${k===4?'#6379D8':R.c}"></i></div><b>${G.rc[k]} / 5</b><span class="mini">${[0,1,2].map(j=>svg(j<G.stars[k]?'star':'starOff')).join('')}</span></div>`).join('')}</div></div><div class="fb"><button class="btn w" data-a="review">Review Mistakes (${G.wrong})</button><button class="btn" data-a="again">${G.cls?'Another Round':'Play Again'}</button>${G.cls?'<button class="btn g" data-a="board">Class Leaderboard</button>':''}<button class="btn w" data-a="home">Return Home</button></div></div>`);
+ if(!replay){countTo($('#fs'),0,G.score,1500);Au.play('win');confetti()}
+}
+function review(){
+ const items=G.wrongs.map(w=>{const q=w.q,c=q.opts.find(z=>z.ok);return `<div class="ri2"><div class="th">${svg(c.k||q.s||RD[q.r].i)}</div><div><span class="qq">${esc(q.q)}</span><div class="ca">Correct answer: ${esc(c.l)}</div><div class="ex">${esc(q.e)}</div>${w.who?`<div class="by">Answered by ${esc(w.who)} (${esc(w.team)})</div>`:''}</div></div>`}).join('');
+ go(`<div class="scr rev"><div class="rvh"><h2>Review Mistakes</h2><button class="btn w" data-a="back">Back to Results</button></div><div class="rvl">${items||'<div class="ri2"><div class="th">'+svg('trophy')+'</div><div><span class="qq">No mistakes. Every answer was correct!</span></div></div>'}</div></div>`);
+}
+function board(){
+ const ts=teamStats(),multi=ts.length>1,fair=CL.mode!=='lcm';
+ const ps=CL.players.filter(p=>p.answered||p.turns).slice().sort((a,b)=>b.score-a.score||a.ord-b.ord);
+ go(`<div class="scr brd"><div class="rvh"><h2>Class Leaderboard</h2><div class="row"><button class="btn w" data-a="again">New Session</button><button class="btn w" data-a="home">Home</button></div></div><div class="rvl">${multi?`<div class="ri2"><div class="th">${svg('trophy')}</div><div><span class="qq">${esc(ts[0].n)} is leading!</span><div class="ex">${fair?'Teams are ranked by average points per student.':'Teams are ranked by total points (equal turns).'}</div></div></div><div class="ri2" style="display:block"><table class="tbl"><tr><th>Rank</th><th>Team</th><th>Students</th><th>Points</th><th>Average</th></tr>${ts.map((t,k)=>`<tr><td>${k+1}</td><td><b>${esc(t.n)}</b></td><td>${t.sz}</td><td>${t.s}</td><td>${Math.round(t.avg)}</td></tr>`).join('')}</table></div>`:''}<div class="ri2" style="display:block"><table class="tbl"><tr><th>Rank</th><th>Student</th>${multi?'<th>Team</th>':''}<th>Correct</th><th>Points</th></tr>${ps.map((p,k)=>`<tr><td>${k+1}</td><td>${esc(p.name)}</td>${multi?`<td>${esc(p.team)}</td>`:''}<td>${p.correct} / ${p.answered}</td><td>${p.score}</td></tr>`).join('')||'<tr><td colspan="5">No answers yet.</td></tr>'}</table></div></div></div>`);
+}
+
+/* ===== 8. HOME AND TEACHER ===== */
+function home(){
+ G=null;clearTimeout(tm);clearInterval(tk);
+ const bl=[[-6,-8,22,'#FFBF47','38%',70],[78,-10,26,'#79C9A5','50%',90],[-8,62,26,'#EF6B59','42%',80],[82,56,24,'#6379D8','46%',100],[40,82,18,'#FFBF47','40%',60]].map(([l,t,s,c,r,d])=>`<i style="left:${l}%;top:${t}%;width:${s}vmax;height:${s}vmax;background:${c};border-radius:${r};animation-duration:${d}s"></i>`).join('');
+ const dc=[['carrot',6,12,7,0],['grapes',82,8,7.5,1],['pot',3,58,8,2],['cooker',87,56,8,.5],['tomato',22,78,6,1.5,'x'],['chillies',74,78,6.5,.8,'x'],['egg',14,34,5,2.2,'x'],['apple',81,33,5.5,1.2,'x'],['ladle',92,82,5,.4,'x'],['steamer',28,5,6,1.8,'x'],['idli',64,4,6.5,.9,'x'],['jar',8,82,5.5,2.5,'x']].map(([k,l,t,s,d,x])=>`<div class="dc ${x||''}" style="left:${l}%;top:${t}%;width:${s}rem;height:${s}rem;--d:${3+d}s;--dl:${-d}s">${svg(k)}</div>`).join('');
+ const best=st.get('fp_best',0);
+ go(`<div class="scr home"><div class="bgs">${bl}</div>${dc}<div class="ctl-w">${''}</div><div style="position:absolute;top:.8rem;right:.8rem;z-index:3">${ctl()}</div><div class="hc"><div class="mas">${svg('chef')}</div><h1 class="ttl" aria-label="FOOD POP!">${'FOOD POP!'.split('').map((c,i)=>`<span style="--i:${i}" class="l${i%4}">${c===' '?'&nbsp;':c}</span>`).join('')}</h1><div class="sub">The Science Quiz Show</div><div class="tag">Think. Tap. Learn. Win.</div>${CL.active?`<div class="chip">Class mode: ${CL.players.filter(p=>p.present).length} of ${CL.players.length} present <button class="sb" data-a="manage" data-f="home">Attendance</button> <button class="sb" data-a="cloff">Solo instead</button></div>`:`<input id="nm" class="nmi" maxlength="18" placeholder="Your name (optional)" value="${esc(st.get('fp_name',''))}" autocomplete="off">`}<button class="btn start" data-a="start">Start Game</button><div class="lab">Grade 4 Science | Unit 1 — Food</div>${best&&!CL.active?`<div class="best">Your best score: ${best.toLocaleString()}</div>`:''}</div><button class="gear" data-a="teach" aria-label="Teacher settings">${IC.gear}</button><div class="cred">© 2026 Food Pop! The Science Quiz Show | Developed by AMSanjeev (Teach For India Fellow 2026–28)</div></div>`);
+}
+function teach(){
+ const keys=CC.lib?Object.keys(CC.lib):[],sel=CC.sel.filter(k=>keys.includes(k)),merged=CC.merge||sel.length<2,nt=merged?1:sel.length;
+ const total=sel.reduce((a,k)=>a+CC.lib[k].length,0);
+ const setup=CC.lib?`<h3>Choose class(es)</h3>${keys.map(k=>`<label class="chk"><input type="checkbox" data-sec="${esc(k)}" ${CC.sel.includes(k)?'checked':''}> ${esc(k)} (${CC.lib[k].length} students)</label>`).join('')}${sel.length>1?`<label class="chk"><input type="checkbox" id="mg" ${CC.merge?'checked':''}> Play as one class (no team competition)</label>`:''}<p class="sm">Mode: <b>${nt>1?'Team competition ('+sel.join(' vs ')+')':'Class mode'}</b> | ${total} students</p><div class="row"><span>Questions per student</span>${[5,10,15,20].map(n=>`<button class="sb ${CC.qn===n?'on':''}" data-a="qn" data-v="${n}">${n}</button>`).join('')}</div><div class="row"><span>Timer (2 min per student)</span><button class="sb ${CC.timer?'on':''}" data-a="tmr">${CC.timer?'ON':'OFF'}</button></div>${(()=>{const np=CL.active?CL.players.filter(p=>p.present).length:total,need=np*CC.qn;return `<p class="sm">Expected total time: <b>about ${expTime(np,CC.qn,CC.timer)}</b> (${np} students present x ${CC.qn} questions${CC.timer?', max 2 min each':''}).<br>Unique questions: ${ALLQ.length} available, ${need} needed${need>ALLQ.length?'. Some questions will repeat for other students.':'. Every student gets different questions.'}</p>`})()}${nt>1?`<div class="row"><span>Turn style</span><button class="sb ${CC.mode==='fair'?'on':''}" data-a="mfair">Fair</button><button class="sb ${CC.mode==='lcm'?'on':''}" data-a="mlcm">Equal team turns</button></div><p class="sm">${CC.mode==='fair'?'Everyone gets a turn before anyone plays again. Teams are ranked by average points per student.':'Teams get equal turns, shared out evenly. Teams are ranked by total points.'}</p>`:''}<button class="btn" data-a="startclass" ${total?'':'disabled'}>Save Class and Go Home</button>`:'';
+ go(`<div class="scr tch"><div class="tc"><h2>Teacher Settings</h2><p>Class mode: load your class code. Students are called one by one.</p><div class="row" style="flex-wrap:nowrap"><input id="code" class="tin cd" maxlength="9" placeholder="XXXX-XXXX" value="${esc(CC.code)}" autocapitalize="characters" autocomplete="off"><button class="btn w" data-a="load" ${CC.busy?'disabled':''}>Load</button></div><div class="msg">${esc(CC.msg)}</div>${setup}<details><summary>Type names yourself</summary><input id="mt" class="tin" placeholder="Class name, for example 4A" value="${esc(CC.mt)}"><textarea id="mn" class="tin" rows="5" placeholder="One name on each line">${esc(CC.mn)}</textarea><button class="btn w" data-a="manual">Use These Names</button></details><div class="row">${CL.active?'<button class="sb" data-a="manage" data-f="teach">Attendance</button><button class="sb" data-a="cloff">Turn Off Class Mode</button>':''}<button class="btn w" data-a="home">Close</button></div></div></div>`);
+}
+function startClassFromSetup(){
+ const secs=CC.sel.filter(k=>CC.lib&&CC.lib[k]);
+ if(!secs.length){CC.msg='Please choose at least one class.';return teach()}
+ const merged=CC.merge||secs.length===1,by={};
+ secs.forEach(k=>{const t=merged?(secs.length===1?secs[0]:'Class'):k;(by[t]=by[t]||[]).push(...CC.lib[k])});
+ const names=Object.keys(by),mx=Math.max(...names.map(t=>by[t].length));
+ CL.players=[];
+ for(let k=0;k<mx;k++)names.forEach(t=>{if(by[t][k]!==undefined)CL.players.push({id:CL.players.length,ord:CL.players.length,name:by[t][k],team:t,present:true,turns:0,score:0,correct:0,answered:0})});
+ CL.active=true;CL.qn=CC.qn;CL.timer=CC.timer;CL.mode=names.length>1?CC.mode:'fair';CL.ptr=0;CL.cur=null;CL.left=0;
+ buildPlan();saveCfg();
+ home();
+}
+
+/* ===== 9. ACTIONS ===== */
+function toggleFS(){const d=document,e=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else(e.requestFullscreen||e.webkitRequestFullscreen).call(e)}
+const act={
+ snd(){prefs.sound=!prefs.sound;st.set('fp_prefs',prefs);$$('[data-a=snd]').forEach(b=>b.innerHTML=prefs.sound?IC.snd:IC.mute);if(prefs.sound)Au.play('click')},
+ fs(){try{toggleFS()}catch(e){}},
+ start(){
+  if(CL.active){CL.qn=CC.qn;CL.timer=CC.timer;CL.players.forEach(p=>{p.turns=0;p.score=0;p.correct=0;p.answered=0;p.tp={}});CL.ptr=0;startClass()}
+  else{const n=$('#nm');st.set('fp_name',n?n.value.trim().slice(0,18):'');startSolo()}
+ },
+ skip(){step()},
+ ready(){G.cls?beginTurn():showQ()},
+ nextstu(){handoff()},
+ allp(){CL.players.forEach(p=>p.present=true);$$('#mod [data-pr]').forEach(c=>c.checked=true)},
+ qn(b){CC.qn=+b.dataset.v;saveCfg();teach()},
+ tmr(){CC.timer=!CC.timer;saveCfg();teach()},
+ absent(){const p=CL.cur;if(p){p.present=false;p.turns=Math.max(0,p.turns-1)}CL.cur=null;CL.left=0;buildPlan();handoff()},
+ manage,
+ mgdone(){$$('#mod').forEach(m=>m.remove());buildPlan();if(MB==='hand'&&G&&G.cls)handoff(true);else if(MB==='home')home();else teach()},
+ pick,
+ next(){G.i++;if(G.cls){if(G.i>=G.N)turnEnd(false);else showQ();return}if(G.i%5===0)roundEnd(G.i/5-1);else step()},
+ nextround(){step()},
+ review,back(){fin(true)},board,
+ again(){if(G&&G.cls)act.start();else startSolo()},
+ home,
+ teach,
+ load:loadCode,
+ manual(){
+  const names=CC.mn.split(/[\n,]/).map(s=>s.trim()).filter(Boolean);
+  if(!names.length){CC.msg='Please type at least one name.';return teach()}
+  const t=(CC.mt||'My Class').trim();CC.lib=Object.assign({},CC.lib||{},{[t]:names});CC.sel=[...new Set([...CC.sel,t])];CC.msg='';teach();
+ },
+ mfair(){CC.mode='fair';teach()},
+ mlcm(){CC.mode='lcm';teach()},
+ startclass:startClassFromSetup,
+ cloff(){CL.active=false;CL.players=[];if(G)G=null;home()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;Au.init();const a=b.dataset.a;if(a!=='pick')Au.play('click');if(act[a])act[a](b,e)});
+document.addEventListener('pointerdown',()=>Au.init(),{passive:true});
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.id==='code'){const v=fmtC(t.value);t.value=v;CC.code=v}
+ else if(t.id==='mt')CC.mt=t.value;else if(t.id==='mn')CC.mn=t.value});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.dataset&&t.dataset.sec!==undefined){const k=t.dataset.sec;CC.sel=t.checked?[...new Set([...CC.sel,k])]:CC.sel.filter(x=>x!==k);teach()}
+ else if(t.id==='mg'){CC.merge=t.checked;teach()}
+ else if(t.dataset&&t.dataset.pr!==undefined){const p=CL.players[+t.dataset.pr];if(p){p.present=t.checked;if(!p.present&&p===CL.cur)p.turns=0}}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='code')loadCode()});
+home();
+</script>
+</body>
+</html>
